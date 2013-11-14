@@ -1,0 +1,48 @@
+# Copyright (C) 2013, Linaro Limited.
+#
+# PLEASE DO NOT HAND EDIT THIS FILE.
+#
+# This file has been auto-generated from:
+#
+#    make-yaml-files.sh
+#
+# which can be found in the following repo:
+#
+#    git://git.linaro.org/leg/openjdk/jtreg-lava-scripts
+#
+# PLEASE DO NOT HAND EDIT THIS FILE.
+#
+metadata:
+  name: jdk_beans
+  format: "Lava-Test-Shell Test Definition 1.0"
+  description: "Regression tests for the OpenJDK platform"
+  version: 1.0
+  maintainer:
+    - andrew.mcdermott@linaro.org
+  os:
+    - openembedded
+  scope:
+    - test
+  devices:
+    - rtsm_ve-armv8
+params:
+  - 'JAVA_VM=-client'
+  - 'JTREG_VERBOSE=-v1'
+  - 'JTREG_CONC=-conc:1'
+  - 'JTREG_TIMEOUT=-timeout:3'
+  - 'JTREG_EXCLUDE_FILE=../jtreg/exclude.txt'
+  - 'PRODUCT_HOME=/usr/lib/jvm/java-8-openjdk'
+install:
+  git-repos:
+    - git://git.linaro.org/leg/openjdk/jtreg-bin.git
+    - git://git.linaro.org/qa/test-definitions.git
+run:
+  steps:
+    - 'PATH=/lava/tests/$TESTRUN_ID/jtreg-bin/jtreg/linux/bin:$PATH'
+    - 'cd /lava/tests/$TESTRUN_ID/test-definitions/openembedded/scripts'
+    - './jtreg-test -t jdk_beans -j $JAVA_VM -p $PRODUCT_HOME -- $JTREG_CONC $JTREG_TEST_MODE $JTREG_TIMEOUT -exclude:$JTREG_EXCLUDE_FILE $JTREG_VERBOSE $PRODUCT_HOME/jtreg/jdk/test/java/beans'
+parse:
+  pattern: "(?P<result>^(Passed|FAILED)):\\s+(?P<test_case_id>(.*))"
+  fixupdict:
+    Passed: pass
+    FAILED: fail
