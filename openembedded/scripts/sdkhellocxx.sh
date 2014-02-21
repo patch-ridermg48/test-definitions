@@ -19,16 +19,29 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # Author: Marcin Juszkiewicz <marcin.juszkiewicz@linaro.org>
+# Author: Milosz Wasilewski <milosz.wasilewski@linaro.org>
 #
 
 cd
 g++ hello.cc -o hello > sdkhellocxx.log
+EXIT=0
 
 if [ 0 -eq $? ]
 then
     echo "sdkhellocxx: pass"
-    exit 0
 else
     echo "sdkhellocxx: fail"
-    exit 1
+    EXIT=1
 fi
+
+HELLO_OUT=$(./hello)
+
+if [ "$HELLO_OUT" != 'hello world' ]
+then
+    echo "sdkhellocixxout: fail"
+    EXIT=1
+else
+    echo "sdkhellocxxout: pass"
+fi
+
+exit $EXIT
