@@ -23,7 +23,7 @@ metadata:
 run:
     steps:
         - "uname -a"
-        - "check the output of the kernel version matches the version displayed on the build page"
+        - "Check the output of the kernel version matches the version displayed on the build page"
 
     expected:
         - "Kernel version matches the version on build page"
