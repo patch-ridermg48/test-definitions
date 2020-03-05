@@ -92,7 +92,7 @@ Please use Github for pull requests: https://github.com/Linaro/test-definitions/
 https://git.linaro.org/qa/test-definitions.git is a read-only mirror. New changes in the
 github repo will be pushed to the mirror every 10 minutes.
 
-Refer to [test writing guidelines](automated/doc/test-writing-guidelines.rst) to modify
+Refer to [test writing guidelines](docs/test-writing-guidelines.md) to modify
 or add test. 
 
 Changes need to be able to pass sanity check, which by default checks files in the most
