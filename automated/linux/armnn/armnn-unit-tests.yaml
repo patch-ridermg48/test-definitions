@@ -14,12 +14,13 @@ metadata:
         - hi960-hikey
         - stm32mp1
 params:
-    # if you need to run for 32 bit devices use:
-    # 'https://snapshots.linaro.org/componenets/armnn-32bit/latest/armnn-32.tar.xz'
-    ARMNN_TARBALL: 'https://snapshots.linaro.org/componenets/armnn/latest/armnn.tar.xz'
+    ARMNN_TARBALL: 'https://snapshots.linaro.org/components/armnn/latest/armnn.tar.xz'
     TEST_DIR: '/usr/local/bin'
-    SKIP_INSTALL: false
+    UNIT_TESTS: 'true'
+    PYTEST: 'false'
+    SKIP_INSTALL: 'false'
 run:
     steps:
         - cd ./automated/linux/armnn/
-        - ./armnn-unit-tests.sh -s "${SKIP_INSTALL}" -a "${ARMNN_TARBALL}" -d "{TEST_DIR}"
+        - ./armnn.sh -s "${SKIP_INSTALL}" -t "${UNIT_TESTS}" -p "${PYTEST}" -a "${ARMNN_TARBALL}" -d "${TEST_DIR}"
+        - ./../../utils/send-to-lava.sh ./output/results.txt
